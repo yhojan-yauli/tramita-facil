@@ -1,0 +1,36 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties
+google-services.json
+
+# Entornos y caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.dart_tool/
+build/
+.gradle/
+Pods/
+
+# Datos operativos y sesiones
+waha-sessions/
+waha-media/
+n8n-data/
+logs/
+latest_logs/
+data/*.db
+data/*.db-journal
+data/*.sqlite
+data/*.sqlite3
+*.log

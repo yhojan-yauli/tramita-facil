@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tramita Fácil · Vincular WhatsApp</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 16px;
+    font-family: "Segoe UI", Inter, Arial, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #1e293b 0%, #0b1120 55%, #070b14 100%);
+    color: #e2e8f0;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: .3px; }
+  .sub { margin: 0 0 20px; color: #94a3b8; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: minmax(320px, 460px) 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: rgba(15, 23, 42, .85); border: 1px solid #1e293b;
+    border-radius: 16px; padding: 20px; box-shadow: 0 18px 45px rgba(0,0,0,.35);
+  }
+  .card h2 { margin: 0 0 14px; font-size: 16px; color: #f1f5f9; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    background: #1e293b; border: 1px solid #334155;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #64748b; }
+  .ok .dot { background: #22c55e; box-shadow: 0 0 12px #22c55e; }
+  .wait .dot { background: #eab308; box-shadow: 0 0 12px #eab308; }
+  .bad .dot { background: #ef4444; box-shadow: 0 0 12px #ef4444; }
+  .qrbox { text-align: center; margin-top: 18px; }
+  #qr {
+    width: 320px; height: 320px; max-width: 100%; background: #fff;
+    padding: 10px; border-radius: 12px; object-fit: contain;
+  }
+  .bar { height: 5px; border-radius: 5px; background: #1e293b; margin: 14px auto 6px; overflow: hidden; max-width: 320px; }
+  #barra { height: 100%; width: 0%; background: linear-gradient(90deg,#22c55e,#eab308); transition: width .3s linear; }
+  .meta { color: #94a3b8; font-size: 12px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  button {
+    cursor: pointer; border: 0; border-radius: 9px; padding: 10px 14px;
+    font-size: 13px; font-weight: 600; background: #2563eb; color: #fff;
+  }
+  button.sec { background: #334155; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  input {
+    width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid #334155;
+    background: #0f172a; color: #e2e8f0; font-size: 14px; margin: 6px 0 10px;
+  }
+  .hidden { display: none; }
+  .exito {
+    background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.4);
+    border-radius: 12px; padding: 18px; text-align: center; margin-top: 18px;
+  }
+  .exito strong { color: #86efac; font-size: 18px; }
+  .passos { margin: 10px 0 0; padding-left: 20px; color: #cbd5e1; line-height: 1.7; font-size: 14px; }
+  .alerta { margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13px; background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.35); color: #fca5a5; }
+  #log { font-family: Consolas, monospace; font-size: 12px; line-height: 1.65; color: #94a3b8; max-height: 320px; overflow: auto; }
+  #log div { border-bottom: 1px solid #1e293b; padding: 3px 0; }
+  code { background: #0f172a; border: 1px solid #334155; padding: 2px 6px; border-radius: 5px; color: #93c5fd; }
+  .codigo { font-size: 28px; letter-spacing: 5px; color: #86efac; font-weight: 700; text-align: center; margin: 10px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tramita Fácil · Vincular WhatsApp</h1>
+  <p class="sub">QR en vivo: se renueva solo y reinicia la sesión si WhatsApp la marca como fallida.</p>
+
+  <div class="grid">
+    <div class="card">
+      <span id="pill" class="pill"><span class="dot"></span><span id="estado">Conectando...</span></span>
+      <div id="bloqueQr">
+        <div class="qrbox">
+          <img id="qr" alt="QR de vinculación de WhatsApp">
+          <div class="bar"><div id="barra"></div></div>
+          <div id="meta" class="meta">Esperando el primer QR...</div>
+        </div>
+      </div>
+      <div id="bloqueOk" class="exito hidden">
+        <strong>¡WhatsApp vinculado!</strong>
+        <div class="meta">Ya puedes escribir al bot. Prueba:</div>
+        <div style="margin-top:8px"><code>/menu</code> <code>/aceptar</code> <code>¿Cómo saco el DNI?</code></div>
+      </div>
+      <div id="alerta" class="alerta hidden"></div>
+      <div class="actions">
+        <button id="btnReiniciar">Reiniciar QR ahora</button>
+        <button id="btnEstado" class="sec">Verificar estado</button>
+      </div>
+      <div style="margin-top:18px">
+        <h2>¿El QR no funciona? Usa código de emparejamiento</h2>
+        <input id="telefono" inputmode="numeric" placeholder="Tu celular con código de país, ej. 51987654321">
+        <div class="actions" style="margin-top:0">
+          <button id="btnCodigo" class="sec">Pedir código</button>
+        </div>
+        <div id="codigo" class="codigo hidden"></div>
+        <div id="codigoAyuda" class="meta hidden">En WhatsApp: tres puntos → Dispositivos vinculados → Vincular con número de teléfono → escribe el código.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Registro en vivo</h2>
+      <div id="log"></div>
+      <p class="meta" style="margin-top:16px">
+        Esta página se sirve desde <code>http://localhost:8000/qr</code>. No uses el archivo <code>qr.png</code>:
+        esa imagen se vence. Escanea siempre el QR de esta pantalla.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+const qr = document.getElementById('qr');
+const estadoEl = document.getElementById('estado');
+const pill = document.getElementById('pill');
+const meta = document.getElementById('meta');
+const barra = document.getElementById('barra');
+const logEl = document.getElementById('log');
+const alerta = document.getElementById('alerta');
+const bloqueQr = document.getElementById('bloqueQr');
+const bloqueOk = document.getElementById('bloqueOk');
+const codigoEl = document.getElementById('codigo');
+const codigoAyuda = document.getElementById('codigoAyuda');
+
+let urlQr = '';
+let ultimoQr = 0;
+let ultimoReinicio = 0;
+let ultimoEstado = '';
+let ultimoCambio = 0;
+let cambios = 0;
+
+function log(texto) {
+  const hora = new Date().toLocaleTimeString('es-PE', { hour12: false });
+  const linea = document.createElement('div');
+  linea.textContent = `${hora} · ${texto}`;
+  logEl.prepend(linea);
+  while (logEl.childElementCount > 40) logEl.lastElementChild.remove();
+}
+
+function mostrarAlerta(texto) {
+  if (!texto) { alerta.classList.add('hidden'); return; }
+  alerta.textContent = texto;
+  alerta.classList.remove('hidden');
+}
+
+function pintarEstado(datos) {
+  const estado = datos.status || '?';
+  const detalle = datos.detalle ? ` · ${datos.detalle}` : '';
+  estadoEl.textContent = `${estado}${datos.engine ? ' (' + datos.engine + ')' : ''}`;
+  pill.className = 'pill';
+  if (estado === 'WORKING') pill.classList.add('ok');
+  else if (estado === 'SCAN_QR_CODE' || estado === 'STARTING') pill.classList.add('wait');
+  else pill.classList.add('bad');
+
+  if (estado !== ultimoEstado) {
+    log(`Estado: ${estado}${datos.telefono ? ' · ' + datos.telefono : ''}`);
+    ultimoEstado = estado;
+  }
+
+  if (estado === 'WORKING') {
+    bloqueQr.classList.add('hidden');
+    bloqueOk.classList.remove('hidden');
+    mostrarAlerta('');
+    return true;
+  }
+  bloqueOk.classList.add('hidden');
+  bloqueQr.classList.remove('hidden');
+
+  if ((estado === 'FAILED' || estado === 'STOPPED' || estado === 'ERROR') &&
+      Date.now() - ultimoReinicio > 9000) {
+    ultimoReinicio = Date.now();
+    log(`Sesión ${estado}. Reiniciando automáticamente...`);
+    reiniciar();
+  }
+  return false;
+}
+
+async function verificar() {
+  try {
+    const r = await fetch('/api/qr/estado', { cache: 'no-store' });
+    const datos = await r.json();
+    return pintarEstado(datos);
+  } catch (e) {
+    estadoEl.textContent = 'ERROR DE CONEXIÓN';
+    pill.className = 'pill bad';
+    mostrarAlerta('No se pudo consultar el backend. Verifica que Docker esté corriendo.');
+    return false;
+  }
+}
+
+async function traerQr() {
+  if (Date.now() - ultimoQr < 1500) return;
+  ultimoQr = Date.now();
+  try {
+    const r = await fetch('/api/qr/imagen?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) {
+      const datos = await r.json().catch(() => ({}));
+      mostrarAlerta(`El QR venció o la sesión cambió a ${datos.status || 'otro estado'}. Se reinicia solo.`);
+      verificar();
+      return;
+    }
+    mostrarAlerta('');
+    const blob = await r.blob();
+    const nueva = URL.createObjectURL(blob);
+    if (urlQr) URL.revokeObjectURL(urlQr);
+    urlQr = nueva;
+    qr.src = nueva;
+  } catch (e) {
+    mostrarAlerta('Error al bajar el QR: ' + e.message);
+  }
+}
+
+qr.addEventListener('load', () => {
+  const ahora = Date.now();
+  if (ahora - ultimoCambio > 800) {
+    cambios++;
+    log(`QR actualizado (#${cambios})`);
+    ultimoCambio = ahora;
+  }
+});
+
+async function reiniciar() {
+  try {
+    const r = await fetch('/api/qr/reiniciar', { method: 'POST' });
+    const datos = await r.json();
+    log(`Reinicio (${datos.accion}): ${datos.ok ? 'OK' : 'falló ' + (datos.detalle || datos.codigo || '')}`);
+    ultimoQr = 0;
+  } catch (e) {
+    log('No se pudo reiniciar: ' + e.message);
+  }
+}
+
+document.getElementById('btnReiniciar').onclick = () => { ultimoReinicio = Date.now(); reiniciar(); };
+document.getElementById('btnEstado').onclick = () => verificar();
+
+document.getElementById('btnCodigo').onclick = async () => {
+  const telefono = document.getElementById('telefono').value.trim();
+  const btn = document.getElementById('btnCodigo');
+  btn.disabled = true;
+  btn.textContent = 'Pidiendo...';
+  try {
+    const r = await fetch('/api/qr/codigo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ telefono })
+    });
+    const datos = await r.json();
+    if (datos.code) {
+      codigoEl.textContent = datos.code;
+      codigoEl.classList.remove('hidden');
+      codigoAyuda.classList.remove('hidden');
+      log('Código de emparejamiento generado');
+    } else {
+      mostrarAlerta(datos.detalle || 'No se pudo generar el código');
+      log('Error al pedir código: ' + (datos.detalle || 'sin detalle'));
+    }
+  } catch (e) {
+    mostrarAlerta('Error al pedir código: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Pedir código';
+  }
+};
+
+function latido() {
+  verificar().then((trabajando) => { if (!trabajando) traerQr(); });
+  if (ultimoCambio) {
+    const segundos = Math.floor((Date.now() - ultimoCambio) / 1000);
+    barra.style.width = Math.max(0, Math.min(100, (segundos / 20) * 100)) + '%';
+    meta.textContent = `QR vigente · actualizado hace ${segundos}s · se renueva automáticamente`;
+  }
+}
+
+log('Página iniciada');
+verificar();
+traerQr();
+setInterval(latido, 1500);
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+[
+  {
+    "pregunta": "¿Cómo solicito el DNI por primera vez?",
+    "fuente_esperada": "dni",
+    "palabras_clave": ["RENIEC", "gob.pe"]
+  },
+  {
+    "pregunta": "¿Qué necesito para inscribirme en el RUC como persona natural?",
+    "fuente_esperada": "ruc",
+    "palabras_clave": ["SUNAT", "gob.pe"]
+  },
+  {
+    "pregunta": "¿Qué exámenes hay que aprobar para obtener la licencia de conducir?",
+    "fuente_esperada": "licencia",
+    "palabras_clave": ["Examen", "gob.pe"]
+  },
+  {
+    "pregunta": "¿Cuántos años de aportes se necesitan para la pensión de jubilación?",
+    "fuente_esperada": "pension",
+    "palabras_clave": ["20", "ONP", "gob.pe"]
+  },
+  {
+    "pregunta": "¿Cómo consulto si mi hogar recibe el Bono 600?",
+    "fuente_esperada": "bono600",
+    "palabras_clave": ["MIDIS", "gob.pe"]
+  }
+]

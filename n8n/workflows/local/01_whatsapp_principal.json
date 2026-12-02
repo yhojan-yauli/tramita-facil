@@ -1,0 +1,256 @@
+{
+  "name": "Tramita Fácil WhatsApp principal",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "hdtic-webhook-waha",
+      "name": "Webhook WAHA",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -620,
+        0
+      ],
+      "webhookId": "hdtic-whatsapp-webhook"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "body": "ok",
+        "responseCode": 200,
+        "options": {}
+      },
+      "id": "hdtic-respond-ok",
+      "name": "Responder 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -340,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst body = item.body || item;\nconst headers = item.headers || {};\nconst payload = body.payload || {};\nconst token = headers['x-hdt-token'] || headers['X-HDT-Token'] || '';\nconst esperado = $env.HDT_WEBHOOK_TOKEN || '';\n\nif (body.event !== 'message') return [];\nif (payload.fromMe === true) return [];\nconst from = String(payload.from || '');\nif (from === 'status@broadcast' || from.endsWith('@g.us') || from.endsWith('@newsletter')) return [];\nif (esperado && token !== esperado) return [];\n\nconst chat = payload.chatId || payload.from || '';\nif (!chat) return [];\n\nconst mediaUrl = (payload.media && payload.media.url) || '';\nconst mime = String((payload.media && payload.media.mimetype) || '');\nconst audioMsg = payload._data && payload._data.message && payload._data.message.audioMessage;\nconst esAudio = Boolean(audioMsg || mime.startsWith('audio/'));\nconst tipo = payload.type || (esAudio ? (audioMsg && audioMsg.ptt ? 'ptt' : 'audio') : 'chat');\n\nreturn [{\n  json: {\n    chat_id: chat,\n    mensaje: payload.body || '',\n    message_id: payload.id || '',\n    tipo,\n    media_url: mediaUrl\n  }\n}]"
+      },
+      "id": "hdtic-filtro-seguro",
+      "name": "Filtro seguro",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -340,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/api/procesando",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ idioma: 'es' }) }}",
+        "options": {}
+      },
+      "id": "hdtic-procesando",
+      "name": "Tramita Fácil procesando",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -60,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/sendText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Api-Key",
+              "value": "={{ $env.WAHA_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ session: $env.WAHA_SESSION || 'default', chatId: $('Filtro seguro').item.json.chat_id, text: $json.texto }) }}",
+        "options": {}
+      },
+      "id": "hdtic-waha-send-procesando",
+      "name": "WAHA enviar procesando",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/api/whatsapp/reply",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-hdt-token",
+              "value": "={{ $env.HDT_WEBHOOK_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: $json.chat_id, mensaje: $json.mensaje, message_id: $json.message_id, tipo: $json.tipo, media_url: $json.media_url }) }}",
+        "options": {}
+      },
+      "id": "hdtic-backend-reply",
+      "name": "Backend Tramita Fácil responde",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -60,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all()\n  .filter(item => item.json && item.json.texto && String(item.json.texto).trim())\n  .map(item => ({ json: item.json }));"
+      },
+      "id": "hdtic-solo-con-texto",
+      "name": "Solo con texto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/sendText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Api-Key",
+              "value": "={{ $env.WAHA_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ session: $env.WAHA_SESSION || 'default', chatId: $json.chat_id, text: $json.texto }) }}",
+        "options": {}
+      },
+      "id": "hdtic-waha-send",
+      "name": "WAHA enviar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook WAHA": {
+      "main": [
+        [
+          {
+            "node": "Responder 200",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Filtro seguro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtro seguro": {
+      "main": [
+        [
+          {
+            "node": "Tramita Fácil procesando",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Backend Tramita Fácil responde",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tramita Fácil procesando": {
+      "main": [
+        [
+          {
+            "node": "WAHA enviar procesando",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backend Tramita Fácil responde": {
+      "main": [
+        [
+          {
+            "node": "Solo con texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Solo con texto": {
+      "main": [
+        [
+          {
+            "node": "WAHA enviar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": true,
+  "pinData": {}
+}
