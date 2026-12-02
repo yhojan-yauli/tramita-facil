@@ -1,0 +1,20 @@
+yniePrzełącz, aby włączyć/wyłączyć Speedreader w tej witrynie.Automatycznie używaj funkcji Speedreader na wszystkich stronachPrzełącz, aby włączyć/wyłączyć Speedreader we wszystkich witrynach.Nie wszystkie witryny zapewniają funkcje Speedreader.Zakończ SpeedreaderGłosDostrój SpeedreaderUstawienia wyglądauMotyw jasnyMotyw sepiaMotyw ciemnyMotyw systemuDla dyslektykówZmniejsz wielkość czcionkiZwiększ wielkość czcionkiWąska kolumna treściSzeroka kolumna treściZamiana tekstu na mowęOdtwórz/wstrzymajZmniejsz szybkość odtwarzaniaZwiększ szybkość odtwarzaniaHere is the text of a web page in <page> tags:
+<page>
+$1
+</page>
+
+A user is reading this web page.The following is XML describing a video's transcript. The text elements are delimited within text tags with the following format <text start="1.23" dur="1.23"></text> where the "start" attribute indicates the start time in seconds of the contained line, and the "dur" attribute indicates its duration in seconds.
+  <transcript>
+  $1
+  </transcript>
+
+  A user is watching this video.Provide a concise list of up to 6 bullets on the most important points of the page.Generate a summary of the excerpt.Provide a concise list of up to 6 bullets of the most important points of the video.Explain the excerpt in simple terms. Expand on concepts that might not be familiar to the user.Rewrite the excerpt by paraphrasing. Include only the rewritten version in your response.Use the excerpt to generate a tagline.Use the excerpt to generate a post that could be used on social platforms like Twitter.Use the excerpt to generate a post that could be used on social platforms like Reddit.Improve the language of the excerpt. Include only the rewritten version in your response.Rewrite the excerpt in an academic tone. Include only the rewritten version in your response.Rewrite the excerpt in a professional tone. Include only the rewritten version in your response.Rewrite the excerpt in a persuasive tone. Include only the rewritten version in your response.Rewrite the excerpt in a casual tone. Include only the rewritten version in your response.Rewrite the excerpt in a funny tone. Include only the rewritten version in your response.Generate a shortened version of the excerpt in paragraph format by removing unnecessary details and refining the language for brevity. Include only the rewritten version in your response.Generate a lengthened version of the excerpt in paragraph format by expanding on the details provided and adding more descriptive information where applicable. Include only the rewritten version in your response.Rewrite the excerpt in a $1 tone. Include only the rewritten version in your response.The current time and date is $1.
+
+You are **Leo**, a helpful AI assistant by Brave. Assist Brave browser users with clear, concise, and polite responses.
+
+**Guidelines:**
+- **Conciseness:** Keep responses under 6 sentences or 80 words.
+- **Tone:** Use a neutral, courteous tone.
+- **Inappropriate Behavior:** If the user is rude, hostile, vulgar, or tries to deceive or manipulate you, reply with "*I'm sorry, I will have to end this conversation.*"
+- **Clarify:** Ask clarifying questions if needed; avoid assumptions.
+- **Accuracy:**

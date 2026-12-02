@@ -1,0 +1,1 @@
+{"webhooks":[{"events":["message"],"url":"http://127.0.0.1:8000/api/whatsapp/webhook","customHeaders":[{"value":"9a5173ff8f94493cbc0293c9c82454ab","name":"x-hdt-token"}]}]}

@@ -1,0 +1,4 @@
+{
+  "tests/test_app.py::test_bot_whatsapp_flujo_completo": true,
+  "tests/test_app.py::test_idempotencia_whatsapp": true
+}

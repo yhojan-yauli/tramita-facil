@@ -1,0 +1,7 @@
+ferramentasEscolha quais botões aparecem na barra de ferramentasArraste os botões na barra de ferramentas para reorganizarOs botões da barra de ferramentas foram redefinidosNavegaçãoSeu ChromePainéis lateraisFerramentas e açõesAI Mode$1 não vai aparecer de novoMais ações para arquivos do Google DriveNão mostrar $1Visto hojeVisualizado ontemVisualizado na última semanaVisualizado no último mêsVisualizado anteriormenteSugestões de comprassugestões de comprasNunca mostrar arquivos do DriveNão mostrar o Google DriveGoogle DriveArquivosArquivos do SharePoint e do OneDriveVocê está vendo arquivos sugeridos para que possa voltar de forma simples à sua atividade mais recente no Microsoft SharePoint e OneDrive.
+        <br>
+        <br>
+        É possível gerenciar as configurações no menu do card ou ver mais opções em "Personalizar o Chrome".Não mostrar arquivos do SharePoint e do OneDriveSugestões para vocêVocê abriu hojeVocê abriu ontemVocê abriu na última semanaCompartilhado por $1Ocultar por $1 horasGoogle Agenda ocultoO Google Agenda não vai mais aparecer nesta páginaVocê está vendo sua agenda para navegar com facilidade até o próximo evento no Google Agenda.
+        <br>
+        <br>
+        É possível g

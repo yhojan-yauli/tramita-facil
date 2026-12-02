@@ -1,0 +1,37 @@
+import { z } from 'zod';
+import { ChatRequest, MessageButtonReply, MessageContactVcardRequest, MessageFileRequest, MessageForwardRequest, MessageImageRequest, MessageLinkCustomPreviewRequest, MessageLocationRequest, MessagePollRequest, MessagePollVoteRequest, MessageReactionRequest, MessageStarRequest, MessageStickerRequest, MessageTextRequest, MessageVideoRequest, MessageVoiceRequest, SendSeenRequest } from '@waha/structures/chatting.dto';
+import { SendButtonsRequest } from '@waha/structures/chatting.buttons.dto';
+import { SendListRequest } from '@waha/structures/chatting.list.dto';
+export declare const SendTextInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageTextRequest>, z.core.$strip>;
+export declare const SendImageInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageImageRequest>, z.core.$strip>;
+export declare const SendFileInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageFileRequest>, z.core.$strip>;
+export declare const SendVoiceInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageVoiceRequest>, z.core.$strip>;
+export declare const SendVideoInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageVideoRequest>, z.core.$strip>;
+export declare const SendStickerInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageStickerRequest>, z.core.$strip>;
+export declare const SendLinkCustomPreviewInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageLinkCustomPreviewRequest>, z.core.$strip>;
+export declare const SendButtonsInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<SendButtonsRequest>, z.core.$strip>;
+export declare const SendListInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<SendListRequest>, z.core.$strip>;
+export declare const SendSeenInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<SendSeenRequest>, z.core.$strip>;
+export declare const SendPollInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessagePollRequest>, z.core.$strip>;
+export declare const SendPollVoteInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessagePollVoteRequest>, z.core.$strip>;
+export declare const SendLocationInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageLocationRequest>, z.core.$strip>;
+export declare const SendContactVcardInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageContactVcardRequest>, z.core.$strip>;
+export declare const SendButtonsReplyInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageButtonReply>, z.core.$strip>;
+export declare const ForwardMessageInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageForwardRequest>, z.core.$strip>;
+export declare const TypingInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<ChatRequest>, z.core.$strip>;
+export declare const SetReactionInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageReactionRequest>, z.core.$strip>;
+export declare const SetStarInput: z.ZodObject<import("@waha/apps/mcp/schemas/DtoToZod").DtoShape<MessageStarRequest>, z.core.$strip>;
+export declare const NewMessageIdInput: z.ZodObject<{
+    session: z.ZodString;
+}, z.core.$strip>;
+export declare const SendEventInput: z.ZodObject<{
+    name: z.ZodType<string, unknown, z.core.$ZodTypeInternals<string, unknown>>;
+    description: z.ZodType<string, unknown, z.core.$ZodTypeInternals<string, unknown>>;
+    location: z.ZodType<import("@waha/structures/events.dto").EventLocation, unknown, z.core.$ZodTypeInternals<import("@waha/structures/events.dto").EventLocation, unknown>>;
+    startTime: z.ZodType<number, unknown, z.core.$ZodTypeInternals<number, unknown>>;
+    endTime: z.ZodType<number, unknown, z.core.$ZodTypeInternals<number, unknown>>;
+    extraGuestsAllowed: z.ZodType<boolean, unknown, z.core.$ZodTypeInternals<boolean, unknown>>;
+    session: z.ZodString;
+    chatId: z.ZodString;
+    reply_to: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;

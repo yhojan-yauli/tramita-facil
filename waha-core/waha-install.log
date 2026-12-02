@@ -1,0 +1,31 @@
+﻿Ô×ñ YN0000: ┬À Yarn 4.17.1
+Ô×ñ YN0000: Ôöî Resolution step
+Ô×ñ YN0000: Ôöö Completed
+Ô×ñ YN0000: Ôöî Post-resolution validation
+Ô×ñ YN0060: Ôöé @nestjs/common is listed by your project with version 11.1.3 (pcee02a), which doesn't satisfy what @liaoliaots/nestjs-redis and other dependencies request (but they have non-overlapping ranges!).
+Ô×ñ YN0060: Ôöé @nestjs/core is listed by your project with version 11.1.3 (p1be1af), which doesn't satisfy what @liaoliaots/nestjs-redis and other dependencies request (but they have non-overlapping ranges!).
+Ô×ñ YN0002: Ôöé waha@workspace:. doesn't provide @bull-board/ui (pcde504), requested by @bull-board/api.
+Ô×ñ YN0002: Ôöé waha@workspace:. doesn't provide @nestjs/bull-shared (p5be88a), requested by @bull-board/nestjs.
+Ô×ñ YN0002: Ôöé waha@workspace:. doesn't provide express (p88ddeb), requested by @nestjs/serve-static and other dependencies.
+Ô×ñ YN0002: Ôöé waha@workspace:. doesn't provide pino (p4d335a), requested by nestjs-pino.
+Ô×ñ YN0086: Ôöé Some peer dependencies are incorrectly met by your project; run yarn explain peer-requirements <hash> for details, where <hash> is the six-letter p-prefixed code.
+Ô×ñ YN0000: Ôöö Completed
+Ô×ñ YN0000: Ôöî Fetch step
+Ô×ñ YN0013: Ôöé A package was added to the project (+ 941.82 KiB).
+Ô×ñ YN0000: Ôöö Completed in 56s 559ms
+Ô×ñ YN0000: Ôöî Link step
+Ô×ñ YN0007: Ôöé protobufjs@npm:7.5.4 must be built because it never has been before or the last one failed
+Ô×ñ YN0007: Ôöé @nestjs/core@npm:11.1.3 [d361d] must be built because it never has been before or the last one failed
+Ô×ñ YN0007: Ôöé better-sqlite3@npm:12.4.1 must be built because it never has been before or the last one failed
+Ô×ñ YN0007: Ôöé bufferutil@npm:4.0.9 must be built because it never has been before or the last one failed
+Ô×ñ YN0007: Ôöé grpc-tools@npm:1.13.0 must be built because it never has been before or the last one failed
+Ô×ñ YN0007: Ôöé protobufjs@npm:6.8.8 must be built because it never has been before or the last one failed
+Ô×ñ YN0007: Ôöé nestjs-pino@npm:4.4.0 [d361d] must be built because it never has been before or the last one failed
+Ô×ñ YN0007: Ôöé puppeteer@npm:25.10.0 must be built because it never has been before or the last one failed
+Ô×ñ YN0007: Ôöé sqlite3@npm:5.1.7 [ccbaa] must be built because it never has been before or the last one failed
+Ô×ñ YN0007: Ôöé protobufjs@npm:7.6.6 must be built because it never has been before or the last one failed
+Ô×ñ YN0007: Ôöé @scarf/scarf@npm:1.4.0 must be built because it never has been before or the last one failed
+Ô×ñ YN0007: Ôöé msgpackr-extract@npm:3.0.3 must be built because it never has been before or the last one failed
+Ô×ñ YN0007: Ôöé @adiwajshing/baileys@https://github.com/devlikeapro/Baileys.git#commit=f6bf3cfdf9c9acab637e9807d0d069209aa83b7e [d361d] must be built because it never has been before or the last one failed
+Ô×ñ YN0000: Ôöö Completed in 20s 86ms
+Ô×ñ YN0000: ┬À Done with warnings in 1m 17s

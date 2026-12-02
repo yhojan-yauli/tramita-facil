@@ -1,0 +1,1 @@
+{"version":3,"file":"001_init_app.js","sourceRoot":"","sources":["../../../../src/apps/argentine-phone-numbers/migrations/001_init_app.ts"],"names":[],"mappings":";;AAAA,qGAAuG;AAEvG,MAAM,SAAS,GAAG,IAAA,qDAAyB,EAAC;IAC1C,KAAK,EAAE,mCAAmC;IAC1C,KAAK,EAAE,SAAS;CACjB,CAAC,CAAC;AAEH,OAAO,CAAC,EAAE,GAAG,SAAS,CAAC,EAAE,CAAC;AAC1B,OAAO,CAAC,IAAI,GAAG,SAAS,CAAC,IAAI,CAAC"}

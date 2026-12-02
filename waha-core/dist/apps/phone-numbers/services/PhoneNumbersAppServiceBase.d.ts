@@ -1,0 +1,34 @@
+import { App } from '@waha/apps/app_sdk/dto/app.dto';
+import { IAppService } from '@waha/apps/app_sdk/services/IAppService';
+import { UniqueAppResolver } from '@waha/apps/app_sdk/services/UniqueAppResolver';
+import { AppDB } from '@waha/apps/app_sdk/storage/types';
+import { PhoneNumbersBaseConfig } from '@waha/apps/phone-numbers/dto/config.dto';
+import { PhoneNumberRule } from '@waha/apps/phone-numbers/rules/PhoneNumberRule';
+import { PhoneNumbersCacheRepository } from '@waha/apps/phone-numbers/storage/PhoneNumbersCacheRepository';
+import { DataStore } from '@waha/core/abc/DataStore';
+import { SessionManager } from '@waha/core/abc/manager.abc';
+import { WhatsappSession } from '@waha/core/abc/session.abc';
+import { PluginOptions } from '@waha/core/abc/session.plugin';
+import { Knex } from 'knex';
+export declare abstract class PhoneNumbersAppServiceBase<Config extends PhoneNumbersBaseConfig> implements IAppService {
+    protected readonly resolver: UniqueAppResolver;
+    protected readonly Repository: typeof PhoneNumbersCacheRepository;
+    protected constructor(resolver: UniqueAppResolver);
+    protected abstract rules(config: Config): PhoneNumberRule[];
+    validate(app: App<Config>): void;
+    beforeCreated(app: App<Config>): Promise<void>;
+    beforeEnabled(manager: SessionManager, savedApp: App<Config>, newApp: App<Config>): Promise<void>;
+    beforeDisabled(manager: SessionManager, savedApp: App<Config>, newApp: App<Config>): Promise<void>;
+    beforeUpdated(manager: SessionManager, savedApp: App<Config>, newApp: App<Config>): Promise<void>;
+    beforeDeleted(manager: SessionManager, app: App<Config>): Promise<void>;
+    afterCreated(manager: SessionManager, app: App<Config>): Promise<void>;
+    beforeSessionDeleted(manager: SessionManager, app: App<Config>): Promise<void>;
+    purge(manager: SessionManager, app: App<Config>): Promise<void>;
+    purgeCache(manager: SessionManager, app: AppDB): Promise<number>;
+    persistentEnabled(app: AppDB): boolean;
+    repository(knex: Knex, app: AppDB): PhoneNumbersCacheRepository;
+    enrich(manager: SessionManager, app: App<Config>): Promise<void>;
+    plugins(app: App<Config>, session: WhatsappSession, store?: DataStore): PluginOptions[];
+    beforeSessionStart(app: App<Config>, session: WhatsappSession): void;
+    afterSessionStart(app: App<Config>, session: WhatsappSession): void;
+}

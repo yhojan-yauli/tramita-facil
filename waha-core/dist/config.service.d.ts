@@ -1,0 +1,40 @@
+import { ConfigService } from '@nestjs/config';
+import { MediaDownloadOptions } from '@waha/core/media/IMediaManager';
+import { IgnoreJidConfig } from '@waha/core/utils/jids';
+export declare class WhatsappConfigService {
+    private configService;
+    private logger;
+    constructor(configService: ConfigService);
+    get schema(): any;
+    get hostname(): string;
+    get port(): string;
+    get baseUrl(): string;
+    get workerId(): string;
+    get shouldRestartWorkerSessions(): boolean;
+    get autoStartDelaySeconds(): number;
+    private get mediaGlobalParams();
+    private get mediaApiConfig();
+    private get mediaEventsConfig();
+    private parseMediaDownloadOptions;
+    get mediaConfig(): {
+        api: MediaDownloadOptions;
+        events: MediaDownloadOptions;
+    };
+    get startSessions(): string[];
+    get shouldRestartAllSessions(): boolean;
+    get proxyServer(): string[] | string | undefined;
+    get proxyServerIndexPrefix(): string | undefined;
+    get proxyServerUsername(): string | undefined;
+    get proxyServerPassword(): string | undefined;
+    getSessionMongoUrl(): string | undefined;
+    getSessionPostgresUrl(): string | undefined;
+    get(name: string, defaultValue?: any): any;
+    getApiKey(): string | undefined;
+    getExcludedPaths(): string[];
+    getExcludedFullPaths(): string[];
+    getHealthMediaFilesThreshold(): number;
+    getHealthSessionFilesThreshold(): number;
+    getHealthMongoTimeout(): number;
+    get debugModeEnabled(): boolean;
+    getIgnoreChatsConfig(): IgnoreJidConfig;
+}

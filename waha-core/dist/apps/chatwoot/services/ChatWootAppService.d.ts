@@ -1,0 +1,33 @@
+import { IAppService } from '@waha/apps/app_sdk/services/IAppService';
+import { PluginOptions } from '@waha/core/abc/session.plugin';
+import { ChatWootAppConfig } from '@waha/apps/chatwoot/dto/config.dto';
+import { ChatWootScheduleService } from '@waha/apps/chatwoot/services/ChatWootScheduleService';
+import { ChatWootWAHAQueueService } from '@waha/apps/chatwoot/services/ChatWootWAHAQueueService';
+import { App } from '@waha/apps/chatwoot/storage';
+import { SessionManager } from '@waha/core/abc/manager.abc';
+import { WhatsappSession } from '@waha/core/abc/session.abc';
+import { PinoLogger } from 'nestjs-pino';
+export declare class ChatWootAppService implements IAppService {
+    private chatWootWAHAQueueService;
+    private chatWootScheduleService;
+    protected logger: PinoLogger;
+    constructor(chatWootWAHAQueueService: ChatWootWAHAQueueService, chatWootScheduleService: ChatWootScheduleService, logger: PinoLogger);
+    validate(app: App<ChatWootAppConfig>): void;
+    beforeCreated(app: App<ChatWootAppConfig>): Promise<void>;
+    beforeEnabled(manager: SessionManager, savedApp: App<ChatWootAppConfig>, newApp: App<ChatWootAppConfig>): Promise<void>;
+    beforeDisabled(manager: SessionManager, savedApp: App<ChatWootAppConfig>, newApp: App<ChatWootAppConfig>): Promise<void>;
+    beforeUpdated(manager: SessionManager, savedApp: App<ChatWootAppConfig>, newApp: App<ChatWootAppConfig>): Promise<void>;
+    beforeDeleted(manager: SessionManager, app: App<ChatWootAppConfig>): Promise<void>;
+    afterCreated(manager: SessionManager, app: App<ChatWootAppConfig>): Promise<void>;
+    beforeSessionDeleted(manager: SessionManager, app: App<ChatWootAppConfig>): Promise<void>;
+    purge(manager: SessionManager, app: App<ChatWootAppConfig>): Promise<void>;
+    enrich(manager: SessionManager, app: App<ChatWootAppConfig>): Promise<void>;
+    private sendConnectedMessage;
+    private sendDisconnectedMessage;
+    private sendUpdatedMessage;
+    plugins(app: App<ChatWootAppConfig>, session: WhatsappSession): PluginOptions[];
+    beforeSessionStart(app: App<ChatWootAppConfig>, session: WhatsappSession): void;
+    afterSessionStart(app: App<ChatWootAppConfig>, session: WhatsappSession): void;
+    private setupCustomAttributes;
+    private cleanCache;
+}

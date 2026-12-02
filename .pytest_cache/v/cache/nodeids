@@ -1,0 +1,11 @@
+[
+  "backend/tests/test_app.py::test_ask_con_fuente",
+  "backend/tests/test_app.py::test_ask_sin_fuente",
+  "backend/tests/test_app.py::test_bot_whatsapp_flujo_completo",
+  "backend/tests/test_app.py::test_consentimiento_y_arco",
+  "backend/tests/test_app.py::test_deteccion_cuatro_idiomas",
+  "backend/tests/test_app.py::test_health",
+  "backend/tests/test_app.py::test_idempotencia_whatsapp",
+  "backend/tests/test_app.py::test_nota_de_voz_oga_con_tipo_chat",
+  "backend/tests/test_app.py::test_tramites_reales"
+]

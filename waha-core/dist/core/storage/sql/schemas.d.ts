@@ -1,0 +1,10 @@
+import { Schema } from '@waha/core/storage/Schema';
+import { Migration } from '@waha/core/storage/sql/SqlKVRepository';
+export declare const SQLSessionConfigSchema: Schema;
+export declare const SQLSessionConfigMigrations: Migration[];
+export declare const SQLMeSchema: Schema;
+export declare const SQLMeMigrations: Migration[];
+export declare const SQLSessionWorkerSchema: Schema;
+export declare const SQLSessionWorkerMigrations: Migration[];
+export declare const SQLApiKeySchema: Schema;
+export declare const SQLApiKeyMigrations: Migration[];

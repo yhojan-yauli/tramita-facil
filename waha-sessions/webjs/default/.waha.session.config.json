@@ -1,0 +1,1 @@
+{"webhooks":[{"url":"http://n8n:5678/webhook/whatsapp","events":["message"],"customHeaders":[{"name":"x-hdt-token","value":"9a5173ff8f94493cbc0293c9c82454ab"}]}]}

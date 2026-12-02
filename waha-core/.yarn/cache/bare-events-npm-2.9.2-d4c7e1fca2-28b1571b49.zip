@@ -1,0 +1,409 @@
+</AutoPremultiply>
+		<HighlightGradientDark>255, 219, 117</HighlightGradientDark>
+		<HighlightGradientLight>255, 245, 204</HighlightGradientLight>
+		<HighlightDnGradientDark>255, 184, 94</HighlightDnGradientDark>
+		<HighlightDnGradientLight>252, 151, 61</HighlightDnGradientLight>
+		<HighlightCheckedGradientDark>255, 171, 63</HighlightCheckedGradientDark>
+		<HighlightCheckedGradientLight>255, 207, 146</HighlightCheckedGradientLight>
+		<PressedButtonBorder>251, 140, 60</PressedButtonBorder>
+		<Highlight>180, 201, 233</Highlight>
+		<HighlightText>0, 0, 0</HighlightText>
+		<MenuShadowColor>90, 90, 90</MenuShadowColor>
+		<TOOLTIP>
+			<DRAW_SEPARATOR>FALSE</DRAW_SEPARATOR>
+			<ROUNDED_CORNERS>TRUE</ROUNDED_CORNERS>
+			<COLOR_FILL>255, 255, 255</COLOR_FILL>
+			<COLOR_FILLGRADIENT>201, 217, 239</COLOR_FILLGRADIENT>
+			<COLOR_TEXT>76, 76, 76</COLOR_TEXT>
+			<COLOR_BORDER>118, 118, 118</COLOR_BORDER>
+		</TOOLTIP>
+	</GLOBALS>
+	<MAINWND>
+		<CAPTION>
+			<FONT>
+				<WEIGHT>NORMAL</WEIGHT>
+				<QUALITY>CLEARTYPE</QUALITY>
+			</FONT>
+			<ActiveStart>228, 239, 253</ActiveStart>
+			<ActiveFinish>202, 222, 247</ActiveFinish>
+			<InactiveStart>227, 232, 239</InactiveStart>
+			<InactiveFinish>216, 225, 236</InactiveFinish>
+			<ActiveText>105, 112, 121</ActiveText>
+			<InactiveText>160, 160, 160</InactiveText>
+			<ActiveTitleText>62, 106, 170</ActiveTitleText>
+			<InactiveTitleText>160, 160, 160</InactiveTitleText>
+			<TextCenter>TRUE</TextCenter>
+			<BORDER>
+				<SIZE>35, 31</SIZE>
+				<CORNERS>5, 9, 5, 3</CORNERS>
+			</BORDER>
+			<BUTTONS>
+				<NORMAL>
+					<ConstSize>23, 23</ConstSize>
+					<IconSize>17, 16</IconSize>
+					<SIZE>17, 16</SIZE>
+					<CORNERS>2, 2, 2, 2</CORNERS>
+				</NORMAL>
+				<SMALL>
+					<ConstSize>16, 16</ConstSize>
+					<IconSize>13, 12</IconSize>
+					<SIZE>17, 16</SIZE>
+					<CORNERS>2, 2, 2, 2</CORNERS>
+				</SMALL>
+			</BUTTONS>
+		</CAPTION>
+		<ROUND_BORDER>9, 9</ROUND_BORDER>
+		<BORDER>
+			<SIZE>35, 23</SIZE>
+			<CORNERS>17, 0, 17, 22</CORNERS>
+			<SIDES>17, 0, 17, 17</SIDES>
+		</BORDER>
+		<BORDER_MDICHILD>
+			<SIZE>35, 23</SIZE>
+			<CORNERS>17, 0, 17, 22</CORNERS>
+			<SIDES>17, 0, 17, 17</SIDES>
+		</BORDER_MDICHILD>
+		<MainClientArea>164, 195, 235</MainClientArea>
+	</MAINWND>
+	<EDIT>
+		<BorderHighlighted>255, 189, 105</BorderHighlighted>
+	</EDIT>
+	<COMBO>
+		<BorderHighlighted>255, 189, 105</BorderHighlighted>
+		<BorderPressed>255, 189, 105</BorderPressed>
+		<BUTTON>
+			<GradientStartNormal>195, 221, 255</GradientStartNormal>
+			<GradientFinishNormal>227, 239, 255</GradientFinishNormal>
+			<GradientStartHighlighted>255, 220, 122</GradientStartHighlighted>
+			<GradientFinishHighlighted>255, 244, 199</GradientFinishHighlighted>
+			<BtnBorderHighlighted>255, 189, 105</BtnBorderHighlighted>
+			<GradientStartPressed>255, 183, 91</GradientStartPressed>
+			<GradientFinishPressed>252, 153, 61</GradientFinishPressed>
+			<BtnBorderPressed>251, 140, 61</BtnBorderPressed>
+		</BUTTON>
+	</COMBO>
+	<MENU>
+		<Light>250, 250, 250</Light>
+		<Rarely>215, 227, 234</Rarely>
+    <Border>101, 147, 207</Border>
+    <Separator1>197, 197, 197</Separator1>
+		<Separator2>245, 245, 245</Separator2>
+		<GroupBackground>222, 232, 239</GroupBackground>
+		<ItemBorder>255, 189, 105</ItemBorder>
+		<ItemBack>
+			<SIZE>20, 20</SIZE>
+			<CORNERS>2, 2, 2, 2</CORNERS>
+		</ItemBack>
+		<ItemCheck>
+			<SIZE>10, 14</SIZE>
+		</ItemCheck>
+		<ItemRadio>
+			<SIZE>10, 14</SIZE>
+		</ItemRadio>
+		<Highlighted>
+			<SIZE>55, 22</SIZE>
+			<CORNERS>2, 2, 2, 2</CORNERS>
+		</Highlighted>
+		<HighlightedDisabled>
+			<SIZE>55, 22</SIZE>
+			<CORNERS>2, 2, 2, 2</CORNERS>
+		</HighlightedDisabled>
+		<ScrollBtn_T>
+			<SIZE>30, 12</SIZE>
+			<CORNERS>2, 2, 2, 2</CORNERS>
+		</ScrollBtn_T>
+		<TextNormal>0, 21, 110</TextNormal>
+		<TextHighlighted>0, 21, 110</TextHighlighted>
+		<TextDisabled>167, 167, 167</TextDisabled>
+		<COLORS>
+			<Black>86, 125, 177</Black>
+			<Black2>21, 66, 139</Black2>
+		</COLORS>
+		<BorderSize>2</BorderSize>
+		<ButtonBorder>
+			<SIZE>2, 19</SIZE>
+		</ButtonBorder>
+	</MENU>
+	<BARS>
+		<DEFAULT>
+			<Bkgnd>233, 238, 238</Bkgnd>
+			<GradientLight>191, 219, 255</GradientLight>
+			<GradientDark>191, 219, 255</GradientDark>
+		</DEFAULT>
+		<TOOLBAR>
+			<GradientLight>227, 239, 255</GradientLight>
+			<GradientDark>177, 211, 255</GradientDark>
+			<GradientVertLight>227, 239, 255</GradientVertLight>
+			<GradientVertDark>177, 211, 255</GradientVertDark>
+			<CustomizeButtonGradientLight>215, 232, 255</CustomizeButtonGradientLight>
+			<CustomizeButtonGradientDark>111, 157, 217</CustomizeButtonGradientDark>
+			<BottomLineColor>111, 157, 217</BottomLineColor>
+			<GRIPPER>
+				<SIZE>4, 4</SIZE>
+				<TRANSPARENT>255, 0, 255</TRANSPARENT>
+			</GRIPPER>
+			<TEAR>
+				<SIZE>35, 3</SIZE>
+				<TRANSPARENT>255, 0, 255</TRANSPARENT>
+			</TEAR>
+			<BUTTON>
+				<SIZE>22, 22</SIZE>
+				<CORNERS>2, 3, 2, 2</CORNERS>
+			</BUTTON>
+			<BORDER>
+				<SIZE>9, 9</SIZE>
+				<CORNERS>4, 4, 4, 4</CORNERS>
+				<SIDES>2, 2, 2, 2</SIDES>
+			</BORDER>
+			<TextNormal>0, 21, 110</TextNormal>
+			<TextHighlighted>0, 21, 110</TextHighlighted>
+			<TextDisabled>141, 141, 141</TextDisabled>
+		</TOOLBAR>
+		<MENUBAR>
+			<GradientLight>191, 219, 255</GradientLight>
+			<GradientDark>191, 219, 255</GradientDark>
+			<GradientVertLight>191, 219, 255</GradientVertLight>
+			<GradientVertDark>191, 219, 255</GradientVertDark>
+			<TextNormal>21, 66, 139</TextNormal>
+			<TextHighlighted>21, 66, 139</TextHighlighted>
+			<TextDisabled>141, 141, 141</TextDisabled>
+			<BUTTON>
+				<SIZE>22, 19</SIZE>
+				<CORNERS>1, 1, 1, 1</CORNERS>
+				<TRANSPARENT>255, 0, 255</TRANSPARENT>
+			</BUTTON>
+		</MENUBAR>
+		<POPUPBAR>
+			<ROUND_BORDER>3, 3</ROUND_BORDER>
+			<BORDER>
+				<SIZE>7, 7</SIZE>
+				<CORNERS>3, 3, 3, 3</CORNERS>
+				<SIDES>2, 2, 2, 2</SIDES>
+			</BORDER>
+			<RESIZEBAR>
+				<BACK>
+					<SIZE>3, 11</SIZE>
+					<CORNERS>1, 2, 1, 1</CORNERS>
+				</BACK>
+				<ICON_HV>
+					<SIZE>9, 8</SIZE>
+					<TRANSPARENT>255, 0, 255</TRANSPARENT>
+				</ICON_HV>
+				<ICON_HVT>
+					<SIZE>9, 8</SIZE>
+					<TRANSPARENT>255, 0, 255</TRANSPARENT>
+				</ICON_HVT>
+				<ICON_V>
+					<SIZE>15, 3</SIZE>
+					<TRANSPARENT>255, 0, 255</TRANSPARENT>
+				</ICON_V>
+			</RESIZEBAR>
+		</POPUPBAR>
+		<STATUSBAR>
+			<BACK>
+				<SIZE>35, 23</SIZE>
+				<CORNERS>5, 8, 5, 5</CORNERS>
+				<SIDES>1, 8, 1, 3</SIDES>
+			</BACK>
+			<BACK_EXT>
+				<SIZE>35, 23</SIZE>
+				<CORNERS>3, 8, 5, 5</CORNERS>
+				<SIDES>3, 8, 1, 3</SIDES>
+			</BACK_EXT>
+			<PANEBORDER>
+				<SIZE>2, 20</SIZE>
+			</PANEBORDER>
+			<SIZEBOX>
+				<SIZE>11, 11</SIZE>
+			</SIZEBOX>
+			<TextNormal>21, 66, 139</TextNormal>
+			<TextDisabled>141, 141, 141</TextDisabled>
+		</STATUSBAR>
+		<CAPTIONBAR>
+			<GradientLight>227, 239, 255</GradientLight>
+			<GradientDark>175, 210, 255</GradientDark>
+			<TextNormal>8, 55, 114</TextNormal>
+		</CAPTIONBAR>
+	</BARS>
+	<TASK>
+		<GradientDark>213, 228, 242</GradientDark>
+		<GradientLight>255, 255, 255</GradientLight>
+		<GROUP>
+			<NORMAL>
+				<CAPTION>
+					<DarkNormal>214, 232, 255</DarkNormal>
+					<LightNormal>226, 238, 255</LightNormal>
+					<DarkHighlighted>227, 239, 255</DarkHighlighted>
+					<LightHighlighted>255, 255, 255</LightHighlighted>
+					<TextNormal>8, 55, 114</TextNormal>
+					<TextHighlighted>8, 55, 114</TextHighlighted>
+				</CAPTION>
+				<AREA>
+					<DarkNormal>255, 255, 255</DarkNormal>
+					<LightNormal>255, 255, 255</LightNormal>
+				</AREA>
+			</NORMAL>
+			<SPECIAL>
+				<CAPTION>
+					<DarkNormal>214, 232, 255</DarkNormal>
+					<LightNormal>226, 238, 255</LightNormal>
+					<DarkHighlighted>227, 239, 255</DarkHighlighted>
+					<LightHighlighted>255, 255, 255</LightHighlighted>
+					<TextNormal>8, 55, 114</TextNormal>
+					<TextHighlighted>8, 55, 114</TextHighlighted>
+				</CAPTION>
+				<AREA>
+					<DarkNormal>255, 255, 255</DarkNormal>
+					<LightNormal>255, 255, 255</LightNormal>
+				</AREA>
+			</SPECIAL>
+			<BORDER>111, 157, 217</BORDER>
+		</GROUP>
+		<SCROLL_BUTTON>
+			<SIZE>30, 12</SIZE>
+			<CORNERS>2, 2, 2, 2</CORNERS>
+		</SCROLL_BUTTON>
+	</TASK>
+	<TABS>
+		<TextColorActive>0, 21, 110</TextColorActive>
+		<TextColorInactive>0, 21, 110</TextColorInactive>
+		<3D>
+			<BUTTON>
+				<SIZE>57, 24</SIZE>
+				<CORNERS>5, 5, 5, 2</CORNERS>
+			</BUTTON>
+		</3D>
+		<FLAT>
+			<Black>146, 165, 199</Black>
+			<Highlight>127, 161, 209</Highlight>
+			<BUTTON>
+				<SIZE>24, 15</SIZE>
+				<CORNERS>4, 4, 0, 6</CORNERS>
+				<TRANSPARENT>255, 0, 255</TRANSPARENT>
+			</BUTTON>
+			<BorderInnerNormal>243, 247, 253</BorderInnerNormal>
+			<BorderInnerActive>243, 247, 253</BorderInnerActive>
+			<BorderOuterNormal>146, 165, 199</BorderOuterNormal>
+			<BorderOuterActive>146, 165, 199</BorderOuterActive>
+		</FLAT>
+	</TABS>
+	<HEADER>
+		<NormalStart>248, 251, 253</NormalStart>
+		<NormalFinish>210, 219, 232</NormalFinish>
+		<NormalBorder>158, 182, 206</NormalBorder>
+		<HighlightedStart>249, 216, 157</HighlightedStart>
+		<HighlightedFinish>241, 193, 94</HighlightedFinish>
+		<HighlightedBorder>242, 149, 54</HighlightedBorder>
+		<PressedStart>255, 211, 139</PressedStart>
+		<PressedFinish>242, 145, 56</PressedFinish>
+		<PressedBorder>242, 149, 54</PressedBorder>
+	</HEADER>
+	<RIBBON>
+		<PANEL>
+			<BACK>
+				<TOP>
+					<SIZE>100, 68</SIZE>
+					<CORNERS>3, 15, 3, 0</CORNERS>
+				</TOP>
+				<BOTTOM>
+					<SIZE>100, 17</SIZE>
+					<CORNERS>3, 0, 4, 4</CORNERS>
+				</BOTTOM>
+			</BACK>
+			<CAPTION>
+				<LAUNCH_BTN>
+					<SIZE>15, 14</SIZE>
+					<CORNERS>2, 2, 2, 2</CORNERS>
+				</LAUNCH_BTN>
+				<LAUNCH_ICON>
+					<SIZE>8, 8</SIZE>
+				</LAUNCH_ICON>
+				<TextNormal>62, 106, 170</TextNormal>
+				<TextHighlighted>62, 106, 170</TextHighlighted>
+			</CAPTION>
+			<SEPARATOR>
+				<SIZE>2, 55</SIZE>
+			</SEPARATOR>
+			<QAT>
+				<SIZE>11, 24</SIZE>
+				<CORNERS>3, 3, 3, 3</CORNERS>
+			</QAT>
+			<BUTTONS>
+				<BUTTON_GROUP_F>
+					<SIZE>22, 22</SIZE>
+					<CORNERS>2, 3, 2, 2</CORNERS>
+				</BUTTON_GROUP_F>
+				<BUTTON_GROUP_M>
+					<SIZE>22, 22</SIZE>
+					<CORNERS>2, 3, 2, 2</CORNERS>
+				</BUTTON_GROUP_M>
+				<BUTTON_GROUP_L>
+					<SIZE>22, 22</SIZE>
+					<CORNERS>2, 3, 2, 2</CORNERS>
+				</BUTTON_GROUP_L>
+				<BUTTON_GROUP_S>
+					<SIZE>22, 22</SIZE>
+					<CORNERS>2, 3, 2, 2</CORNERS>
+				</BUTTON_GROUP_S>
+				<BUTTON_GROUPMENU_F_C>
+					<SIZE>23, 22</SIZE>
+					<CORNERS>2, 3, 2, 2</CORNERS>
+				</BUTTON_GROUPMENU_F_C>
+				<BUTTON_GROUPMENU_F_M>
+					<SIZE>9, 22</SIZE>
+					<CORNERS>1, 3, 2, 2</CORNERS>
+				</BUTTON_GROUPMENU_F_M>
+				<BUTTON_GROUPMENU_M_C>
+					<SIZE>23, 22</SIZE>
+					<CORNERS>2, 3, 2, 2</CORNERS>
+				</BUTTON_GROUPMENU_M_C>
+				<BUTTON_GROUPMENU_M_M>
+					<SIZE>9, 22</SIZE>
+					<CORNERS>1, 3, 2, 2</CORNERS>
+				</BUTTON_GROUPMENU_M_M>
+				<BUTTON_GROUPMENU_L_C>
+					<SIZE>23, 22</SIZE>
+					<CORNERS>2, 3, 2, 2</CORNERS>
+				</BUTTON_GROUPMENU_L_C>
+				<BUTTON_GROUPMENU_L_M>
+					<SIZE>10, 22</SIZE>
+					<CORNERS>1, 3, 2, 2</CORNERS>
+				</BUTTON_GROUPMENU_L_M>
+				<BUTTON_NORMAL_S>
+					<SIZE>22, 22</SIZE>
+					<CORNERS>2, 2, 2, 2</CORNERS>
+				</BUTTON_NORMAL_S>
+				<BUTTON_NORMAL_B>
+					<SIZE>43, 66</SIZE>
+					<CORNERS>2, 2, 2, 2</CORNERS>
+				</BUTTON_NORMAL_B>
+				<BUTTON_DEFAULT>
+					<SIZE>52, 84</SIZE>
+					<CORNERS>2, 15, 2, 2</CORNERS>
+				</BUTTON_DEFAULT>
+				<BUTTON_DEFAULT_ICON>
+					<SIZE>38, 38</SIZE>
+					<CORNERS>7, 7, 8, 12</CORNERS>
+				</BUTTON_DEFAULT_ICON>
+				<BUTTON_DEFAULT_IMAGE>
+					<SIZE>15, 16</SIZE>
+				</BUTTON_DEFAULT_IMAGE>
+				<BUTTON_DEFAULT_QAT_ICON>
+					<SIZE>20, 12</SIZE>
+					<CORNERS>3, 3, 3, 3</CORNERS>
+				</BUTTON_DEFAULT_QAT_ICON>
+				<BUTTON_DEFAULT_QAT>
+					<SIZE>22, 22</SIZE>
+					<CORNERS>3, 3, 3, 3</CORNERS>
+				</BUTTON_DEFAULT_QAT>
+				<BUTTON_MENU_H_C>
+					<SIZE>22, 22</SIZE>
+					<CORNERS>4, 4, 1, 2</CORNERS>
+				</BUTTON_MENU_H_C>
+				<BUTTON_MENU_H_M>
+					<SIZE>11, 22</SIZE>
+					<CORNERS>0, 4, 3, 2</CORNERS>
+				</BUTTON_MENU_H_M>
+				<BUTTON_MENU_V_C>
+					<SIZE>43, 39</SIZE>
+					<CORNERS>3, 6,

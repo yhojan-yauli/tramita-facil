@@ -1,0 +1,10 @@
+[
+  "tests/test_app.py::test_ask_con_fuente",
+  "tests/test_app.py::test_ask_sin_fuente",
+  "tests/test_app.py::test_bot_whatsapp_flujo_completo",
+  "tests/test_app.py::test_consentimiento_y_arco",
+  "tests/test_app.py::test_deteccion_cuatro_idiomas",
+  "tests/test_app.py::test_health",
+  "tests/test_app.py::test_idempotencia_whatsapp",
+  "tests/test_app.py::test_tramites_reales"
+]
